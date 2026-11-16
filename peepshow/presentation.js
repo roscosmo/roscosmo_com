@@ -1,4 +1,4 @@
-/* Product v9: complete opening snap; v8 assembly, runtime and demos preserved. */
+/* Button-driven assembly on every screen; opening snap and input demos preserved. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -26,8 +26,8 @@
     const o=offsets(b,p.r);
     return {left:p.x+o.left*p.s,top:p.y+o.top*p.s,right:p.x+o.right*p.s,bottom:p.y+o.bottom*p.s};
   }
-  // Freeze only the assembly on phones. Native momentum must not compete with
-  // animation scroll writes; the rest of the page keeps its native touch scroll.
+  // Freeze the page only after an explicit Explore click. Closing restores the
+  // reading position and focus; scrolling alone never starts the assembly.
   let assemblyLock=null,exploration=null,closeFromFrame=50;
   const pageY=()=>assemblyLock?assemblyLock.y:window.scrollY;
   let m=null,dirty=true,pose=null,ready=false,lastFrameName='',frame=1,phase='idle',phaseStart=0;
@@ -60,7 +60,7 @@
     // and orientation changes. Desktop keeps its existing viewport geometry.
     const w=document.documentElement.clientWidth,stableH=viewer.clientHeight;
     const mobile=w<900&&stableH>500,h=mobile?stableH:innerHeight;
-    const manual=w<900||matchMedia('(pointer:coarse)').matches;
+    const manual=true; // Explore inside is explicit on desktop, tablet and phone.
     document.body.classList.toggle('manual-assembly',manual);
     // A real layout/orientation change may alter the document above our return point.
     if(exploration)exploration.returnY=clamp(exploreInside.getBoundingClientRect().top+pageY()-exploration.buttonTop,0,maximum());
@@ -216,7 +216,8 @@
     scrolling=true;
   }
   function beginEntry(now){
-    if(moving()||(m.manual&&!exploration))return;
+    void preload();
+    if(moving()||!exploration)return;
     armed=false;visited=false;exitRequest=0;frame=1;phaseFrom={...(pose||m.ex)};
     const entryY=exploration?exploration.returnY:m.exTop;
     lockAssembly(entryY);
@@ -235,7 +236,14 @@
     exploration=null;scrolling=false;heroSettleAt=0;
     assemblyDialog.hidden=true;document.body.classList.remove('exploring-inside');
     for(const [el,wasInert] of session.inert)el.inert=wasInert;
-    unlockAssembly();apply(normalPose(pageY()));
+    unlockAssembly();
+    // Unlocking restores the scrollbar and can change text wrapping/reading
+    // clearance. Restore the button's screen position in that final layout,
+    // rather than using coordinates measured while the body was fixed.
+    layout();
+    const restoredY=clamp(exploreInside.getBoundingClientRect().top+pageY()-session.buttonTop,0,maximum());
+    writeScroll(restoredY);lastY=smoothY=targetY=restoredY;
+    apply(normalPose(pageY()));
     session.focus?.focus({preventScroll:true});
     note('');log('explore-closed');
   }
@@ -247,7 +255,7 @@
     if(frame>1)beginClose(performance.now());else beginExit(performance.now());
   }
   function openExploration(){
-    if(!m.manual||moving())return;
+    if(moving())return;
     heroSnap=null;heroSettleAt=0;heroWheelUntil=0;cancelEase();
     exploration={returnY:pageY(),buttonTop:exploreInside.getBoundingClientRect().top,focus:exploreInside,inert:[]};
     for(const el of [document.querySelector('.site-head'),$('productStory'),$('productFooter'),viewer,returnTop]){
@@ -337,7 +345,7 @@
     if(phase==='exiting')glow=1-ease((now-phaseStart)/1000);
     viewer.style.setProperty('--glow',glow.toFixed(3));
     document.body.style.setProperty('--reading-fade',range(pageY(),m.machineTop*.45,m.machineTop).toFixed(3));
-    if(!moving())note(ready?'':'Loading assembly images…');
+    if(!moving())note(ready||!preloadPromise?'':'Loading assembly images…');
   }
   function maybeInputsDemo(now){
     const y=pageY();
@@ -385,10 +393,8 @@
       if(scrolling){
         smoothY=motion.checked?smoothY+(targetY-smoothY)*(1-Math.exp(-dt/tau)):targetY;
         if(Math.abs(targetY-smoothY)<.25){smoothY=targetY;scrolling=false;}
-        // Clamp the scroll to the assembly entrance before a large wheel delta can skip it.
-        if(!m.manual&&armed&&!entryBypass&&motion.checked&&smoothY>=m.exTop&&lastY<m.exTop){beginEntry(now);}
-        else writeScroll(smoothY);
-      }else if(!m.manual&&armed&&!entryBypass&&motion.checked&&pageY()>=m.exTop&&lastY<m.exTop){beginEntry(now);}
+        writeScroll(smoothY);
+      }
     }
     if(!heroWasActive&&moving())scene(now);
     else if(!heroWasActive){
@@ -415,6 +421,11 @@
     if(!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||nested(e.target,e.deltaY))return;
     if(!motion.checked&&!moving())return;
     const dy=e.deltaY*(e.deltaMode===1?22:e.deltaMode===2?innerHeight*.8:1);
+    // Keep native desktop wheel/trackpad scrolling throughout the reading
+    // sections. Only the existing hero snap and an explicitly opened dialog
+    // consume gestures.
+    const opening=motion.checked&&(pageY()<m.machineTop-2||(dy<0&&pageY()<=m.machineTop+2));
+    if(!heroSnap&&!moving()&&!opening&&performance.now()>=heroWheelUntil){cancelEase();return;}
     e.preventDefault();
     if(heroSnap){heroWheelUntil=performance.now()+120;return;}
     if(performance.now()<heroWheelUntil){heroWheelUntil=performance.now()+120;return;}
@@ -535,9 +546,14 @@
     }
     throw new Error(url+': '+failure.message);
   }
-  async function preload(){
-    const urls=['front-neutral','front-l','front-r','front-lr','button-a','button-b','button-start','joy-up','joy-right','joy-down','joy-left','joy-up-left','joy-up-right','joy-down-left','joy-down-right'];
-    const jobs=[...names.map(n=>async()=>images.set(n,await load('frames/'+n+'.webp'))),...urls.map(n=>()=>load('assets/'+n+'.webp'))];
+  let preloadPromise=null;
+  function preload(){
+    if(preloadPromise)return preloadPromise;
+    preloadPromise=loadAssembly();
+    return preloadPromise;
+  }
+  async function loadAssembly(){
+    const jobs=names.map(n=>async()=>images.set(n,await load('frames/'+n+'.webp')));
     let cursor=0;const errors=[];
     const run=async()=>{while(cursor<jobs.length){const task=jobs[cursor++];try{await task();}catch(error){errors.push(error.message);}}};
     await Promise.all(Array.from({length:4},run));ready=names.every(n=>images.has(n));
@@ -562,5 +578,10 @@
     get softwareVisible(){return lastSoftware;},
     get debug(){return {heroSnap:heroSnap?{destination:heroSnap.destination}:null,phase,frame,ready,missingImages:names.filter(n=>!images.has(n)),gate:moving(),exploring:!!exploration,scrollLocked:!!assemblyLock,armed,visited,inputsDemoArmed,inputsDemoPending,exitRequest,scrollY:pageY(),targetY,scrolling,pose,bounds:pose?bounds(pose,frame>1?exploded:front):null,softwareVisible:lastSoftware,landmarks:m,events:[...events]};}
   };
-  layout();apply(normalPose(pageY()));requestAnimationFrame(tick);void preload();
+  layout();apply(normalPose(pageY()));requestAnimationFrame(tick);
+  // The hero needs only its idle frame. Start the 52-frame assembly sequence
+  // when the visitor begins exploring, including restored scroll/deep links.
+  const prepareAssembly=()=>{if(pageY()>0){void preload();removeEventListener('scroll',prepareAssembly);}};
+  addEventListener('scroll',prepareAssembly,{passive:true});
+  prepareAssembly();
 })();
