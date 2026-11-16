@@ -1,0 +1,353 @@
+{
+  "format": 1,
+  "built_at": "2026-11-15T09:33:07.785Z",
+  "base": "/peep-studio/",
+  "studio_commit": "ef53e260869935ba07d90df1f910e3a2db0106b2",
+  "source_note": "Built from working tree; may include uncommitted changes.",
+  "backend": {
+    "repository": "roscosmo/PeepOS",
+    "tag": "browser-api143-1cfac44e9004",
+    "archive": "peepos-browser-api143-1cfac44e9004.zip",
+    "sha256": "dff0bbb5797da0dca311cd2166cf95da5a826e36a2a23f9983bcba80d0dcc8a0",
+    "manifest_sha256": "25221dbf4d61a27b711d131edda000e2412a9c666e107169451f10b9aaf9d327",
+    "revision": "1cfac44e90044631b82ccf11ea8320eefa5818a3",
+    "api": 143,
+    "protocol": 1
+  },
+  "acceptance": {
+    "passed": true,
+    "base": "/peep-studio/",
+    "checks": [
+      "built UI",
+      "new project",
+      "Save to browser",
+      "reload",
+      "archive reopen",
+      "Run/Stop",
+      "no missing resources",
+      "no external requests"
+    ],
+    "requests": [
+      "/peep-studio/",
+      "/peep-studio/assets/index-CdWX_LPx.js",
+      "/peep-studio/assets/index-CSyUAqku.css",
+      "/peep-studio/topbar-icons/emulator.png",
+      "/peep-studio/topbar-icons/new_project.png",
+      "/peep-studio/topbar-icons/open.png",
+      "/peep-studio/topbar-icons/save_as.png",
+      "/peep-studio/topbar-icons/save.png",
+      "/peep-studio/topbar-icons/peep_studio_icon.png",
+      "/peep-studio/topbar-icons/settings.png",
+      "/peep-studio/topbar-icons/peep_studio_name_logo.png",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/worker.js",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/manifest.json",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyodide.mjs",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyodide-lock.json",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/python_stdlib.zip",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyodide.asm.js",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyodide.asm.wasm",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pillow-11.3.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/attrs-25.2.0-py3-none-any.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/jsonschema-4.23.0-py3-none-any.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyrsistent-0.20.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/referencing-0.36.2-py3-none-any.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/rpds_py-0.30.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/six-1.17.0-py2.py3-none-any.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/jsonschema_specifications-2024.10.1-py3-none-any.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/typing_extensions-4.15.0-py3-none-any.whl",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/backend.zip",
+      "/peep-studio/peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/bridge.py",
+      "/peep-studio/topbar-icons/placement.png",
+      "/peep-studio/topbar-icons/assets.png",
+      "/peep-studio/topbar-icons/maps.png",
+      "/peep-studio/topbar-icons/undo.png",
+      "/peep-studio/topbar-icons/local_logic.png",
+      "/peep-studio/topbar-icons/redo.png",
+      "/peep-studio/tool-icons/select.png",
+      "/peep-studio/tool-icons/state.png",
+      "/peep-studio/topbar-icons/emulator_open.png"
+    ]
+  },
+  "files": [
+    {
+      "path": "assets/index-CdWX_LPx.js",
+      "bytes": 754307,
+      "sha256": "3df9dca810f69d87a72fc4284c2dfa1050f275cede487a48b59d4bd08d9d0b8b"
+    },
+    {
+      "path": "assets/index-CSyUAqku.css",
+      "bytes": 73364,
+      "sha256": "9ea40686ed2c1bb4e7c1d8d61d8d8bb3e58d42c7d53bbb3b24cc96defd20e626"
+    },
+    {
+      "path": "index.html",
+      "bytes": 433,
+      "sha256": "0e8eb601676138ebd78a5299557cf64d8e8ee00b54e6354fbebb7b84d911623f"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/backend.zip",
+      "bytes": 598790,
+      "sha256": "a9525da7d4ab5875532910c339185ed7f6868dbb5a9a6eec9788b6cc7d090994"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/bridge.py",
+      "bytes": 6069,
+      "sha256": "8070671ee0f2d21c4f499a1862834b60ef6e2951ab6e7f8d5349a67ded798f88"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/dependencies.lock.json",
+      "bytes": 4295,
+      "sha256": "597b0d393dc22065f63643857a9713132cba2b44f740bcb8b0f5460a66001d77"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/manifest.json",
+      "bytes": 31676,
+      "sha256": "25221dbf4d61a27b711d131edda000e2412a9c666e107169451f10b9aaf9d327"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/README.md",
+      "bytes": 8361,
+      "sha256": "2e55373da9c179c9a9dccc45c60ccfce9d674605380c0afa292b4e77e4328988"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/attrs-25.2.0-py3-none-any.whl",
+      "bytes": 64016,
+      "sha256": "0ca0ca2b0dbc02f198a7134fb09c26598dc50390439b318d6dfb63adaee97b25"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/jsonschema_specifications-2024.10.1-py3-none-any.whl",
+      "bytes": 17487,
+      "sha256": "40a4885255fc56c2fb671eb656a3be0501b1185a59aad6e67dde3cee0d2d916d"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/jsonschema-4.23.0-py3-none-any.whl",
+      "bytes": 54538,
+      "sha256": "5178a630760e05b5ce4392fb885e0bdd24a9bc5939006b5a88a0a63d402f0b60"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/LICENSE",
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pillow-11.3.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 1058393,
+      "sha256": "7e1168616481f685f277d7fad1d197f3a625540542a2cd292cdc8958ab083d6e"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyodide-lock.json",
+      "bytes": 120010,
+      "sha256": "3256ffc76388de0e37f4b34d42ab484268d1afc675179ff97b2a5bb14f84ccac"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyodide.asm.js",
+      "bytes": 1074322,
+      "sha256": "1263f02b5b26099b96112378156f242dd98b39a8201ba7765e5fe3d455c5ce91"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyodide.asm.wasm",
+      "bytes": 8647684,
+      "sha256": "e2f4ee75b325e35eb31bfb8c613d4dd5098f5502c156a97847686875b5025480"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyodide.mjs",
+      "bytes": 17616,
+      "sha256": "23213d27e9dacbda6f25f955fb38dabfc40ada082c04ee253047ea5dddcaa3b5"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/pyrsistent-0.20.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 58220,
+      "sha256": "ea59641657ac5f69b04484e646eecdf3d09e4759163e2cdee876e18ae711ed4c"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/python_stdlib.zip",
+      "bytes": 2423989,
+      "sha256": "4298b6ee445cb724c3973437da47789752b9e6ff4e26619026b283ec801fc46b"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/referencing-0.36.2-py3-none-any.whl",
+      "bytes": 16916,
+      "sha256": "9fd72557776e4d4e1eb6f0d906c41c0dd71a8e6bce8d791e93a1ea6aba0602fc"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/rpds_py-0.30.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+      "bytes": 133833,
+      "sha256": "8e7918c617cc077fcb0d110f9d9d6511466958f9c095810be1f72760a63bfc2f"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/six-1.17.0-py2.py3-none-any.whl",
+      "bytes": 11050,
+      "sha256": "1f715fc699e802b31e53290ead6c16a4d6a8da462a225d2e06097fce45ab70b9"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/runtime/typing_extensions-4.15.0-py3-none-any.whl",
+      "bytes": 44613,
+      "sha256": "b57583f623dd3df72e6ace8a4061c3e4f0683755165ef73b4cd44ac3df92ddb9"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/SHA256SUMS.txt",
+      "bytes": 2062,
+      "sha256": "e4ae1bdeed73895df01d7632e8a77dc4286cddbc8db77ee43fdc388e0c09ce53"
+    },
+    {
+      "path": "peepos/1cfac44e90044631b82ccf11ea8320eefa5818a3/worker.js",
+      "bytes": 3484,
+      "sha256": "6e078d23a84242c4e6b741f692bd6ad526664af9e66bbe3b4253d0a6d4b5befb"
+    },
+    {
+      "path": "tool-icons/animation.png",
+      "bytes": 289607,
+      "sha256": "ad4acfc30265ac3bf87e3dcb751b51070d1af60850c340dc2a5b3c00b167a6d1"
+    },
+    {
+      "path": "tool-icons/camera.png",
+      "bytes": 1056385,
+      "sha256": "f823ba135caf4649c71bc048b394963a840837798fb3a3c1f2603f1231f47300"
+    },
+    {
+      "path": "tool-icons/circle.png",
+      "bytes": 136380,
+      "sha256": "cec536da9c2c4c269614b901389086601c0b97727eb11c90a83b478ad5f5902b"
+    },
+    {
+      "path": "tool-icons/erase.png",
+      "bytes": 797651,
+      "sha256": "bbf6f7a3b7f63561206c81ae70ed1d20565d653163e17bdc7f75ac482e158196"
+    },
+    {
+      "path": "tool-icons/fill.png",
+      "bytes": 565919,
+      "sha256": "4c49285deb732733919704abae7657e83376c3d917ca7139775bbcbe040d8cc9"
+    },
+    {
+      "path": "tool-icons/line.png",
+      "bytes": 69193,
+      "sha256": "fa7c821eff4a83d6d4b1fb1f3e6a139bbc613be7b037e9895a57663304e3a2e1"
+    },
+    {
+      "path": "tool-icons/map-select.png",
+      "bytes": 710152,
+      "sha256": "2a6bfc4ef6913e488d89ae70f7d434d17e43d2fc9c0fd096d1c769aea65fd67c"
+    },
+    {
+      "path": "tool-icons/map.png",
+      "bytes": 1018568,
+      "sha256": "65ac535695b242d97afcaf084579b9177c3f9de61d867c833d6460daeeed7323"
+    },
+    {
+      "path": "tool-icons/object.png",
+      "bytes": 891416,
+      "sha256": "963d787b035dbdc433c0246f2c20a26911012495f810751567cce35b8cebd7ee"
+    },
+    {
+      "path": "tool-icons/paint.png",
+      "bytes": 698794,
+      "sha256": "c3c450ad64d6827a8dfc3ccd48a7f151c2133a5caaf4a70e983739f14698c50e"
+    },
+    {
+      "path": "tool-icons/rectangle.png",
+      "bytes": 84589,
+      "sha256": "52e7b1527bfb6fd1d78e7585a2f4b0473d5576fbc662c6b20902421cb9a0edde"
+    },
+    {
+      "path": "tool-icons/select.png",
+      "bytes": 710152,
+      "sha256": "2a6bfc4ef6913e488d89ae70f7d434d17e43d2fc9c0fd096d1c769aea65fd67c"
+    },
+    {
+      "path": "tool-icons/sprite.png",
+      "bytes": 111079,
+      "sha256": "d38f7177d4af859107ff19db9912140fb641141f8c7bbf23529fe981e7b1b04e"
+    },
+    {
+      "path": "tool-icons/state.png",
+      "bytes": 117951,
+      "sha256": "5f5bd231bce9c2f02357067ef83cc2ce6c39a4cec4ef9f0d424830ff6053eefc"
+    },
+    {
+      "path": "tool-icons/text.png",
+      "bytes": 119762,
+      "sha256": "e8fc182f378aa4cb707571f4546874115a71fa865aa3df01b6a643d51ec664ef"
+    },
+    {
+      "path": "topbar-icons/assets.png",
+      "bytes": 536783,
+      "sha256": "d2b6cb5a271c76edebbd28c724aa5ea30615a8a7e3b37a2a4a137f93a287d2f6"
+    },
+    {
+      "path": "topbar-icons/emulator_open.png",
+      "bytes": 737472,
+      "sha256": "2a6e2c6da18fa9dd208ad4ee1277997991c8422cd7aac080c2df3db98b8119f0"
+    },
+    {
+      "path": "topbar-icons/emulator_sleep.png",
+      "bytes": 723308,
+      "sha256": "445a88bdc1d3f356be78d3e09bc2d5b63540b5451a86669071af92be2314004d"
+    },
+    {
+      "path": "topbar-icons/emulator.png",
+      "bytes": 711643,
+      "sha256": "7bbc7c3943069612975360404f8c2dd43cde1823031e2e7fc8c9228e8092dadd"
+    },
+    {
+      "path": "topbar-icons/local_logic.png",
+      "bytes": 505391,
+      "sha256": "7e2cd52abd7ab51b6500e30c25ff96fd6db768b47a1cccf2d80efe3fcba3d3bc"
+    },
+    {
+      "path": "topbar-icons/maps.png",
+      "bytes": 1018568,
+      "sha256": "65ac535695b242d97afcaf084579b9177c3f9de61d867c833d6460daeeed7323"
+    },
+    {
+      "path": "topbar-icons/new_project.png",
+      "bytes": 373187,
+      "sha256": "2d7d27245d87d8ec80d71dbfb468d0e78d678ca9b4ce2b6e04295fad96012860"
+    },
+    {
+      "path": "topbar-icons/open.png",
+      "bytes": 436087,
+      "sha256": "d449f661b4e35d2b8ef6a71af1d81d5802e81028f23d720335916defc43defc6"
+    },
+    {
+      "path": "topbar-icons/peep_studio_icon.png",
+      "bytes": 453464,
+      "sha256": "ac77476a59b2f059f667774374ff57c99693fb850d9eba128f833fb652c6689b"
+    },
+    {
+      "path": "topbar-icons/peep_studio_name_logo.png",
+      "bytes": 537873,
+      "sha256": "9eca6270824fbb1862637e87174199bbae193e9599484728f2dc6a9675bc824c"
+    },
+    {
+      "path": "topbar-icons/placement.png",
+      "bytes": 252392,
+      "sha256": "341dbcfdb55a70dce09a41246416c9eb7cd7ec6e79163268817e051f36620ece"
+    },
+    {
+      "path": "topbar-icons/redo.png",
+      "bytes": 345188,
+      "sha256": "d6cd996d365be7cbe27ba556ddb9e773b0edffe462746a213744e3926f720537"
+    },
+    {
+      "path": "topbar-icons/save_as.png",
+      "bytes": 409198,
+      "sha256": "db19b669db9fb69860eaa0fcf51f2aab494eafb330e95f12e45d74f8bf675930"
+    },
+    {
+      "path": "topbar-icons/save.png",
+      "bytes": 401717,
+      "sha256": "4dcf8461a974d6676c6ed23d17eff3ad0f76f62e40025a5ae1966a2bd29da5c3"
+    },
+    {
+      "path": "topbar-icons/settings.png",
+      "bytes": 465186,
+      "sha256": "55589ee09c5c72da5cb91ad4eaf99ac5a46cefa89e8f21b84befa199e9fa2704"
+    },
+    {
+      "path": "topbar-icons/undo.png",
+      "bytes": 418631,
+      "sha256": "f33f6e3f381c178ae43b76f50e63621f28374e18922b0623d338d0b9af75aa1e"
+    }
+  ]
+}
